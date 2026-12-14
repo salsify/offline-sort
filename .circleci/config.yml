@@ -2,23 +2,24 @@ version: 2.1
 jobs:
   lint:
     docker:
-      - image: cimg/ruby:2.6.6
+      - image: cimg/ruby:3.3.14
     working_directory: ~/offline-sort
     steps:
       - checkout
       - restore_cache:
           keys:
-            - v1-gems-ruby-2.6.6-{{ checksum "offline-sort.gemspec" }}-{{ checksum "Gemfile" }}
-            - v1-gems-ruby-2.6.6-
+            - v1-gems-ruby-3.3.14-{{ checksum "offline-sort.gemspec" }}-{{ checksum "Gemfile" }}
+            - v1-gems-ruby-3.3.14-
       - run:
           name: Install Gems
           command: |
-            if ! bundle check --path=vendor/bundle; then
-              bundle install --path=vendor/bundle --jobs=4 --retry=3
+            bundle config set --local path vendor/bundle
+            if ! bundle check; then
+              bundle install --jobs=4 --retry=3
               bundle clean
             fi
       - save_cache:
-          key: v1-gems-ruby-2.6.6-{{ checksum "offline-sort.gemspec" }}-{{ checksum "Gemfile" }}
+          key: v1-gems-ruby-3.3.14-{{ checksum "offline-sort.gemspec" }}-{{ checksum "Gemfile" }}
           paths:
             - "vendor/bundle"
             - "gemfiles/vendor/bundle"
@@ -50,8 +51,9 @@ jobs:
       - run:
           name: Install Gems
           command: |
-            if ! bundle check --path=vendor/bundle; then
-              bundle install --path=vendor/bundle --jobs=4 --retry=3
+            bundle config set --local path vendor/bundle
+            if ! bundle check; then
+              bundle install --jobs=4 --retry=3
               bundle clean
             fi
       - unless:
@@ -79,6 +81,6 @@ workflows:
               gemfile:
               - "Gemfile"
               ruby_version:
-              - "2.6.8"
-              - "2.7.4"
-              - "3.0.2"
+              - "3.3.14"
+              - "3.4.13"
+              - "4.0.10"
