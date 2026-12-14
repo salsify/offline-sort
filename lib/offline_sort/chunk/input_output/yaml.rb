@@ -36,7 +36,7 @@ module OfflineSort
 
           raise EOFError unless sio.size > 0 # rubocop:disable Style/ZeroLengthPredicate
 
-          sio.string
+          sio.string.force_encoding(Encoding::UTF_8)
         end
       end
     end
