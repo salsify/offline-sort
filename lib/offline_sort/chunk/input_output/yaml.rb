@@ -8,7 +8,7 @@ module OfflineSort
       class Yaml < OfflineSort::Chunk::InputOutput::Base
         # The yaml parser does not expose a document enumerator that we can call next on without loading the entire file
         def read_entry
-          YAML.load(next_document) # rubocop:disable Security/YAMLLoad, this is loading from a trusted source
+          YAML.load(next_document)
         end
 
         def write_entry(entry)
@@ -36,7 +36,7 @@ module OfflineSort
 
           raise EOFError unless sio.size > 0 # rubocop:disable Style/ZeroLengthPredicate
 
-          sio.string
+          sio.string.force_encoding(Encoding::UTF_8)
         end
       end
     end
